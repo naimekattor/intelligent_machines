@@ -1,7 +1,8 @@
 "use client"
 
-import { useState } from "react"
-import { Plus, Edit2, Trash2, X, Save } from "lucide-react"
+import { useState, useEffect, useRef } from "react"
+import { Plus, Edit2, Trash2, X, Save, Command, Globe, Image as ImageIcon, Layout } from "lucide-react"
+import gsap from "gsap"
 
 interface PortfolioItem {
   id: string
@@ -47,8 +48,23 @@ export function PortfolioManager() {
     image: "",
   })
 
+  const containerRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const el = containerRef.current
+    if (!el) return
+
+    gsap.fromTo(
+      el.querySelectorAll(".asset-row"),
+      { opacity: 0, y: 20 },
+      { opacity: 1, y: 0, duration: 0.8, stagger: 0.05, ease: "power3.out" }
+    )
+  }, [items])
+
   const handleDelete = (id: string) => {
-    setItems(items.filter((item) => item.id !== id))
+    if (confirm("Initiate deletion protocol for this asset?")) {
+      setItems(items.filter((item) => item.id !== id))
+    }
   }
 
   const handleSaveEdit = () => {
@@ -67,188 +83,148 @@ export function PortfolioManager() {
   }
 
   return (
-    <div className="p-8">
+    <div ref={containerRef} className="p-10 lg:p-16 max-w-7xl mx-auto">
       {/* Header */}
-      <div className="flex items-center justify-between mb-8">
+      <div className="flex items-end justify-between mb-16">
         <div>
-          <h1 className="text-2xl font-semibold text-foreground">Portfolio Manager</h1>
-          <p className="text-muted-foreground mt-1">Add, edit, or remove portfolio items.</p>
+          <div className="flex items-center gap-3 mb-4">
+            <div className="w-10 h-1 bg-primary rounded-full" />
+            <span className="text-[10px] font-black uppercase tracking-[0.3em] text-primary">Asset Ledger</span>
+          </div>
+          <h1 className="text-4xl font-black text-foreground tracking-tight mb-2">Portfolio Node</h1>
+          <p className="text-xl text-muted-foreground font-medium italic">Manage the digital manifest of Intelligent Machines.</p>
         </div>
         <button
           onClick={() => setIsAdding(true)}
-          className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium bg-foreground text-background rounded-xl hover:opacity-90 transition-all"
+          className="group inline-flex items-center gap-3 px-8 py-4 text-xs font-black uppercase tracking-[0.2em] bg-foreground text-background rounded-2xl hover:bg-primary transition-all hover:scale-105 active:scale-95 shadow-2xl shadow-foreground/10"
         >
           <Plus size={16} />
-          Add Project
+          Deploy New Asset
         </button>
       </div>
 
-      {/* Add New Item Modal */}
-      {isAdding && (
-        <div className="fixed inset-0 bg-foreground/20 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-          <div className="bg-card border border-border rounded-2xl p-6 w-full max-w-md">
-            <div className="flex items-center justify-between mb-6">
-              <h2 className="text-lg font-semibold text-foreground">Add New Project</h2>
-              <button
-                onClick={() => setIsAdding(false)}
-                className="p-2 text-muted-foreground hover:text-foreground transition-colors"
-              >
-                <X size={18} />
-              </button>
+      {/* Modern Card-based List */}
+      <div className="space-y-4">
+        <div className="grid grid-cols-12 gap-6 px-10 py-4 text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground/50">
+          <div className="col-span-2">Visualization</div>
+          <div className="col-span-3">Signature</div>
+          <div className="col-span-5">Parameters</div>
+          <div className="col-span-2 text-right">Actions</div>
+        </div>
+
+        {items.map((item) => (
+          <div 
+            key={item.id} 
+            className="asset-row grid grid-cols-12 gap-6 items-center p-6 bg-card/40 backdrop-blur-xl border border-border/50 rounded-[2.5rem] hover:bg-muted/30 transition-all duration-500 group"
+          >
+            <div className="col-span-2">
+              <div className="relative w-24 h-16 rounded-2xl bg-background overflow-hidden border border-border/30 group-hover:border-primary/50 transition-colors shadow-lg">
+                <img
+                  src={item.image || "/placeholder.svg?height=48&width=64&query=project screenshot"}
+                  alt={item.title}
+                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                />
+                <div className="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity" />
+              </div>
             </div>
-            <div className="space-y-4">
-              <div>
-                <label className="block text-sm font-medium text-foreground mb-2">Title</label>
-                <input
-                  type="text"
-                  value={newItem.title}
-                  onChange={(e) => setNewItem({ ...newItem, title: e.target.value })}
-                  className="w-full px-4 py-3 rounded-xl bg-background border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-foreground/20 transition-all"
-                  placeholder="Project title"
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-foreground mb-2">Description</label>
-                <textarea
-                  value={newItem.description}
-                  onChange={(e) => setNewItem({ ...newItem, description: e.target.value })}
-                  rows={3}
-                  className="w-full px-4 py-3 rounded-xl bg-background border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-foreground/20 transition-all resize-none"
-                  placeholder="Brief description"
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-foreground mb-2">Image URL</label>
-                <input
-                  type="text"
-                  value={newItem.image}
-                  onChange={(e) => setNewItem({ ...newItem, image: e.target.value })}
-                  className="w-full px-4 py-3 rounded-xl bg-background border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-foreground/20 transition-all"
-                  placeholder="/images/project.jpg"
-                />
-              </div>
+            
+            <div className="col-span-3">
+              <div className="text-lg font-black text-foreground group-hover:text-primary transition-colors">{item.title}</div>
+              <div className="text-[10px] font-black text-muted-foreground/50 uppercase tracking-widest mt-1">ID: #{item.id.slice(-4)}</div>
+            </div>
+
+            <div className="col-span-5">
+              <p className="text-sm text-muted-foreground font-medium italic line-clamp-1">{item.description}</p>
+            </div>
+
+            <div className="col-span-2 flex items-center justify-end gap-3">
               <button
-                onClick={handleAdd}
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium bg-foreground text-background rounded-xl hover:opacity-90 transition-all"
+                onClick={() => setEditingItem(item)}
+                className="w-12 h-12 rounded-xl bg-background border border-border/50 flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted transition-all"
               >
-                <Save size={16} />
-                Add Project
+                <Edit2 size={18} />
+              </button>
+              <button
+                onClick={() => handleDelete(item.id)}
+                className="w-12 h-12 rounded-xl bg-background border border-border/50 flex items-center justify-center text-muted-foreground hover:text-destructive hover:bg-destructive/5 transition-all"
+              >
+                <Trash2 size={18} />
               </button>
             </div>
           </div>
-        </div>
-      )}
-
-      {/* Edit Item Modal */}
-      {editingItem && (
-        <div className="fixed inset-0 bg-foreground/20 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-          <div className="bg-card border border-border rounded-2xl p-6 w-full max-w-md">
-            <div className="flex items-center justify-between mb-6">
-              <h2 className="text-lg font-semibold text-foreground">Edit Project</h2>
-              <button
-                onClick={() => setEditingItem(null)}
-                className="p-2 text-muted-foreground hover:text-foreground transition-colors"
-              >
-                <X size={18} />
-              </button>
-            </div>
-            <div className="space-y-4">
-              <div>
-                <label className="block text-sm font-medium text-foreground mb-2">Title</label>
-                <input
-                  type="text"
-                  value={editingItem.title}
-                  onChange={(e) => setEditingItem({ ...editingItem, title: e.target.value })}
-                  className="w-full px-4 py-3 rounded-xl bg-background border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-foreground/20 transition-all"
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-foreground mb-2">Description</label>
-                <textarea
-                  value={editingItem.description}
-                  onChange={(e) =>
-                    setEditingItem({
-                      ...editingItem,
-                      description: e.target.value,
-                    })
-                  }
-                  rows={3}
-                  className="w-full px-4 py-3 rounded-xl bg-background border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-foreground/20 transition-all resize-none"
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-foreground mb-2">Image URL</label>
-                <input
-                  type="text"
-                  value={editingItem.image}
-                  onChange={(e) => setEditingItem({ ...editingItem, image: e.target.value })}
-                  className="w-full px-4 py-3 rounded-xl bg-background border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-foreground/20 transition-all"
-                />
-              </div>
-              <button
-                onClick={handleSaveEdit}
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium bg-foreground text-background rounded-xl hover:opacity-90 transition-all"
-              >
-                <Save size={16} />
-                Save Changes
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Portfolio Table */}
-      <div className="rounded-2xl bg-card border border-border overflow-hidden">
-        <table className="w-full">
-          <thead>
-            <tr className="border-b border-border">
-              <th className="text-left px-6 py-4 text-sm font-medium text-muted-foreground">Preview</th>
-              <th className="text-left px-6 py-4 text-sm font-medium text-muted-foreground">Title</th>
-              <th className="text-left px-6 py-4 text-sm font-medium text-muted-foreground hidden md:table-cell">
-                Description
-              </th>
-              <th className="text-right px-6 py-4 text-sm font-medium text-muted-foreground">Actions</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-border">
-            {items.map((item) => (
-              <tr key={item.id}>
-                <td className="px-6 py-4">
-                  <div className="w-16 h-12 rounded-lg bg-secondary overflow-hidden">
-                    <img
-                      src={item.image || "/placeholder.svg?height=48&width=64&query=project screenshot"}
-                      alt={item.title}
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                </td>
-                <td className="px-6 py-4">
-                  <span className="text-sm font-medium text-foreground">{item.title}</span>
-                </td>
-                <td className="px-6 py-4 hidden md:table-cell">
-                  <span className="text-sm text-muted-foreground">{item.description}</span>
-                </td>
-                <td className="px-6 py-4 text-right">
-                  <div className="flex items-center justify-end gap-2">
-                    <button
-                      onClick={() => setEditingItem(item)}
-                      className="p-2 text-muted-foreground hover:text-foreground transition-colors"
-                    >
-                      <Edit2 size={16} />
-                    </button>
-                    <button
-                      onClick={() => handleDelete(item.id)}
-                      className="p-2 text-muted-foreground hover:text-destructive transition-colors"
-                    >
-                      <Trash2 size={16} />
-                    </button>
-                  </div>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        ))}
       </div>
+
+      {/* Cinematic Modal for Add/Edit */}
+      {(isAdding || editingItem) && (
+        <div className="fixed inset-0 bg-background/60 backdrop-blur-2xl flex items-center justify-center z-[100] p-6">
+          <div className="bg-card/90 border border-border/50 rounded-[3.5rem] p-12 w-full max-w-2xl shadow-[0_64px_128px_-32px_rgba(0,0,0,0.5)]">
+            <div className="flex items-center justify-between mb-12">
+              <div>
+                <span className="text-[10px] font-black uppercase tracking-[0.4em] text-primary mb-2 block">Protocol Initiation</span>
+                <h2 className="text-4xl font-black text-foreground tracking-tight">
+                  {isAdding ? "New Asset Vector" : "Refine parameters"}
+                </h2>
+              </div>
+              <button
+                onClick={() => { setIsAdding(false); setEditingItem(null); }}
+                className="w-14 h-14 rounded-full bg-muted/50 flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
+              >
+                <X size={24} />
+              </button>
+            </div>
+
+            <div className="space-y-8">
+              <div className="space-y-4">
+                <label className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] ml-2">Manifest Identity</label>
+                <div className="relative">
+                  <Layout className="absolute left-6 top-1/2 -translate-y-1/2 text-muted-foreground/30" size={20} />
+                  <input
+                    type="text"
+                    value={isAdding ? newItem.title : editingItem?.title}
+                    onChange={(e) => isAdding ? setNewItem({ ...newItem, title: e.target.value }) : setEditingItem({ ...editingItem!, title: e.target.value })}
+                    className="w-full pl-16 pr-8 py-6 rounded-2xl bg-muted/20 border border-border/50 text-foreground placeholder:text-muted-foreground/30 focus:outline-none focus:ring-4 focus:ring-primary/10 transition-all text-lg font-bold"
+                    placeholder="Vector Project Alpha"
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-4">
+                <label className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] ml-2">Core Description</label>
+                <textarea
+                  value={isAdding ? newItem.description : editingItem?.description}
+                  onChange={(e) => isAdding ? setNewItem({ ...newItem, description: e.target.value }) : setEditingItem({ ...editingItem!, description: e.target.value })}
+                  rows={4}
+                  className="w-full px-8 py-6 rounded-[2rem] bg-muted/20 border border-border/50 text-foreground placeholder:text-muted-foreground/30 focus:outline-none focus:ring-4 focus:ring-primary/10 transition-all text-lg font-medium resize-none italic"
+                  placeholder="The synthesis of intelligence and form..."
+                />
+              </div>
+
+              <div className="space-y-4">
+                <label className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] ml-2">Visual Source</label>
+                <div className="relative">
+                  <ImageIcon className="absolute left-6 top-1/2 -translate-y-1/2 text-muted-foreground/30" size={20} />
+                  <input
+                    type="text"
+                    value={isAdding ? newItem.image : editingItem?.image}
+                    onChange={(e) => isAdding ? setNewItem({ ...newItem, image: e.target.value }) : setEditingItem({ ...editingItem!, image: e.target.value })}
+                    className="w-full pl-16 pr-8 py-6 rounded-2xl bg-muted/20 border border-border/50 text-foreground placeholder:text-muted-foreground/30 focus:outline-none focus:ring-4 focus:ring-primary/10 transition-all text-lg font-bold"
+                    placeholder="/assets/vector-alpha.jpg"
+                  />
+                </div>
+              </div>
+
+              <button
+                onClick={isAdding ? handleAdd : handleSaveEdit}
+                className="w-full flex items-center justify-center gap-4 h-24 rounded-3xl bg-foreground text-background text-xl font-black uppercase tracking-[0.3em] hover:bg-primary transition-all shadow-2xl shadow-foreground/20 group"
+              >
+                <Save size={24} className="group-hover:scale-125 transition-transform" />
+                {isAdding ? "Authorize Deployment" : "Push Updates"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

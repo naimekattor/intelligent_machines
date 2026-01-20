@@ -1,78 +1,81 @@
 "use client"
 
+import { Sparkles, ArrowUpRight } from "lucide-react"
+import Link from "next/link"
+import { TextReveal } from "@/components/animations/text-reveal"
+import { PortfolioCard } from "@/components/portfolio-card"
+
 const portfolioItems = [
   {
-    title: "TechFlow Dashboard",
-    description: "AI-powered analytics platform for enterprise clients",
-    image: "/modern-dashboard-interface-with-charts-and-analyti.jpg",
-  },
-  {
-    title: "EcoStore E-commerce",
-    description: "Sustainable shopping experience with smart recommendations",
+    slug: "ecommerce-platform",
+    title: "Eco-Smart Commerce",
+    category: "AI E-Commerce",
+    description: "Next-generation retail experience powered by predictive inventory and hyper-personalized consumer journeys.",
     image: "/minimal-ecommerce-website-with-products-clean-whit.jpg",
+    color: "bg-[#0A0A0A]",
+    accent: "text-emerald-500",
   },
   {
-    title: "HealthAI Portal",
-    description: "Intelligent healthcare booking and management system",
+    slug: "healthcare-dashboard",
+    title: "Neuro-Health Suite",
+    category: "Bio-Analytics",
+    description: "Decoding complex biological data into actionable patient insights using advanced neural networks.",
     image: "/healthcare-app-interface-clean-modern-medical-desi.jpg",
+    color: "bg-[#0F172A]",
+    accent: "text-blue-500",
   },
   {
-    title: "FinanceHub App",
-    description: "Personal finance management with AI insights",
+    slug: "finance-app",
+    title: "Quantum Wealth",
+    category: "Fintech",
+    description: "Autonomous wealth management that evolves with global market shifts in real-time.",
     image: "/finance-app-dashboard-with-graphs-and-statistics-m.jpg",
-  },
-  {
-    title: "CreativeStudio",
-    description: "AI-assisted design platform for professionals",
-    image: "/creative-design-tool-interface-with-canvas-and-too.jpg",
-  },
-  {
-    title: "LearnSmart LMS",
-    description: "Adaptive learning platform with personalized paths",
-    image: "/education-platform-interface-with-courses-and-prog.jpg",
+    color: "bg-[#1E1B4B]",
+    accent: "text-indigo-500",
   },
 ]
 
 export function PortfolioSection() {
   return (
-    <section id="portfolio" className="py-24 sm:py-32 bg-card">
+    <section id="portfolio" className="py-40 bg-background overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        {/* Section header */}
-        <div className="text-center mb-16">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-foreground mb-4 text-balance">
-            Our Portfolio
-          </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto text-pretty">
-            Explore our latest AI-crafted digital experiences
-          </p>
+        {/* Section Header */}
+        <div className="mb-32">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/5 border border-primary/10 text-primary mb-12">
+            <Sparkles size={12} className="text-primary" />
+            <span className="text-[10px] font-black uppercase tracking-[0.2em]">Latest Masterpieces</span>
+          </div>
+          <div className="max-w-4xl">
+            <TextReveal 
+              text="Engineered for Impact," 
+              className="text-4xl md:text-8xl font-black text-foreground mb-4"
+            />
+            <TextReveal 
+              text="Selected Projects." 
+              delay={0.2}
+              className="text-4xl md:text-8xl font-black text-muted-foreground/30 italic"
+            />
+          </div>
         </div>
 
-        {/* Portfolio grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* Portfolio Stack */}
+        <div className="flex flex-col gap-32 sm:gap-40">
           {portfolioItems.map((item) => (
-            <div
-              key={item.title}
-              className="group relative overflow-hidden rounded-2xl bg-background border border-border hover:border-foreground/20 transition-all duration-300"
-            >
-              {/* Image */}
-              <div className="aspect-[3/2] overflow-hidden">
-                <img
-                  src={item.image || "/placeholder.svg"}
-                  alt={item.title}
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                />
-              </div>
-
-              {/* Content */}
-              <div className="p-6">
-                <h3 className="text-lg font-semibold text-foreground mb-2">{item.title}</h3>
-                <p className="text-sm text-muted-foreground">{item.description}</p>
-              </div>
-
-              {/* Hover overlay */}
-              <div className="absolute inset-0 bg-foreground/0 group-hover:bg-foreground/5 transition-colors" />
-            </div>
+            <PortfolioCard key={item.slug} {...item} />
           ))}
+        </div>
+
+        {/* View All CTA */}
+        <div className="mt-40 text-center">
+          <Link 
+            href="/portfolio" 
+            className="group relative inline-flex items-center gap-6 text-3xl md:text-5xl font-black hover:text-primary transition-colors duration-500"
+          >
+            <span>Explore The Showreel</span>
+            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full border border-border flex items-center justify-center group-hover:border-primary group-hover:bg-primary group-hover:text-background group-hover:translate-x-4 transition-all duration-700 ease-out">
+              <ArrowUpRight size={32} />
+            </div>
+          </Link>
         </div>
       </div>
     </section>

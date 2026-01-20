@@ -1,58 +1,104 @@
 "use client"
 
-import { Globe, MessageSquare, Palette } from "lucide-react"
+import { useEffect, useRef } from "react"
+import { Globe, MessageSquare, Palette, Sparkles } from "lucide-react"
+import gsap from "gsap"
+import { ScrollTrigger } from "gsap/ScrollTrigger"
+import { TextReveal } from "@/components/animations/text-reveal"
+
+gsap.registerPlugin(ScrollTrigger)
 
 const solutions = [
   {
     icon: Globe,
-    title: "AI Website Generator",
+    title: "AI Ecosystems",
+    number: "01",
     description:
-      "Create stunning, fully functional websites in minutes with our intelligent AI that understands your business needs and brand identity.",
+      "Engineered digital landscapes that evolve autonomously, delivering hyper-personalized experiences with zero latency.",
   },
   {
     icon: MessageSquare,
-    title: "AI Chatbot & Automation",
+    title: "Cognitive Flows",
+    number: "02",
     description:
-      "Deploy smart chatbots and automation tools that handle customer inquiries 24/7, improving response times and customer satisfaction.",
+      "Enterprise-grade neural agents that orchestrate your entire customer lifecycle with human-level understanding.",
   },
   {
     icon: Palette,
-    title: "AI Branding & UI Creation",
+    title: "Generative Identity",
+    number: "03",
     description:
-      "Let our AI craft unique brand identities and user interfaces that resonate with your audience and stand out from the competition.",
+      "Transforming brand DNA into dynamic, adaptive design systems that resonate across every digital touchpoint.",
   },
 ]
 
 export function SolutionsSection() {
+  const containerRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const container = containerRef.current
+    if (!container) return
+
+    // Cards staggered reveal
+    gsap.fromTo(
+      container.children,
+      { y: 60, opacity: 0, scale: 0.98 },
+      {
+        y: 0,
+        opacity: 1,
+        scale: 1,
+        duration: 1.5,
+        stagger: 0.2,
+        ease: "power4.out",
+        scrollTrigger: {
+          trigger: container,
+          start: "top 85%",
+        },
+      }
+    )
+  }, [])
+
   return (
-    <section id="solutions" className="py-24 sm:py-32 bg-background">
+    <section id="solutions" className="py-40 bg-background">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         {/* Section header */}
-        <div className="text-center mb-16">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-foreground mb-4 text-balance">
-            AI-Powered Solutions
-          </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto text-pretty">
-            Cutting-edge tools designed to transform your digital presence
+        <div className="text-center mb-24 flex flex-col items-center">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/5 border border-primary/10 text-primary mb-10">
+            <Sparkles size={12} className="text-primary" />
+            <span className="text-[10px] font-black uppercase tracking-[0.2em]">The Arsenal</span>
+          </div>
+          <TextReveal 
+            text="Neural Powered" 
+            className="text-4xl sm:text-5xl md:text-8xl font-black tracking-tight text-foreground mb-4 justify-center"
+          />
+          <TextReveal 
+            text="Infrastructures." 
+            delay={0.2}
+            className="text-4xl sm:text-5xl md:text-8xl font-black tracking-tight text-muted-foreground/30 italic mb-10 justify-center"
+          />
+          <p className="text-xl sm:text-2xl text-muted-foreground max-w-2xl mx-auto font-medium leading-relaxed">
+            Cutting-edge tools forged for the visionaries of the next industrial revolution.
           </p>
         </div>
 
         {/* Solutions grid */}
-        <div className="grid md:grid-cols-3 gap-6">
+        <div ref={containerRef} className="grid md:grid-cols-3 gap-10">
           {solutions.map((solution) => (
             <div
               key={solution.title}
-              className="group relative p-8 rounded-3xl bg-card border border-border hover:border-foreground/20 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl"
+              className="group relative p-12 rounded-[3.5rem] bg-muted/20 border border-border/50 hover:border-primary/30 transition-all duration-700 hover:shadow-2xl hover:shadow-primary/10 overflow-hidden"
             >
-              {/* Glow effect on hover */}
-              <div className="absolute inset-0 rounded-3xl bg-gradient-to-b from-foreground/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+              {/* Decorative Number */}
+              <div className="absolute top-10 right-12 text-9xl font-black text-foreground/[0.02] select-none group-hover:text-primary/[0.08] transition-all duration-700">
+                {solution.number}
+              </div>
 
               <div className="relative z-10">
-                <div className="w-14 h-14 rounded-2xl bg-secondary flex items-center justify-center mb-6 group-hover:bg-foreground transition-colors">
-                  <solution.icon size={24} className="text-foreground group-hover:text-background transition-colors" />
+                <div className="w-16 h-16 rounded-2xl bg-background border border-border flex items-center justify-center mb-10 group-hover:bg-primary group-hover:scale-110 transition-all duration-700 shadow-sm">
+                  <solution.icon size={28} className="text-foreground group-hover:text-background transition-colors" />
                 </div>
-                <h3 className="text-xl font-semibold text-foreground mb-3">{solution.title}</h3>
-                <p className="text-muted-foreground leading-relaxed">{solution.description}</p>
+                <h3 className="text-3xl font-black text-foreground mb-6 tracking-tight">{solution.title}</h3>
+                <p className="text-xl text-muted-foreground leading-relaxed font-medium">{solution.description}</p>
               </div>
             </div>
           ))}
