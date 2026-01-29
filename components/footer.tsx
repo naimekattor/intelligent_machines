@@ -26,7 +26,7 @@ export function Footer() {
             </p>
             <div className="flex justify-end">
               <Link href="/contact" className="group flex items-center gap-4 text-sm font-black uppercase tracking-[0.2em] hover:text-primary transition-colors">
-                Initiate Mission
+                Contact
                 <div className="w-12 h-12 rounded-full bg-foreground flex items-center justify-center group-hover:bg-primary transition-colors shadow-2xl">
                    <ArrowUpRight size={20} className="text-background" />
                 </div>
@@ -42,21 +42,18 @@ export function Footer() {
               <div className="w-14 h-14 rounded-2xl bg-foreground flex items-center justify-center group-hover:scale-110 transition-transform duration-700 shadow-2xl shadow-foreground/20">
                 <Command size={28} className="text-background" />
               </div>
-              <span className="text-2xl font-black tracking-tight text-foreground">Intelligent.</span>
+              <span className="text-xl font-black tracking-tight text-foreground">Intelligent Machines.</span>
             </Link>
-            <div className="space-y-2">
-               <p className="text-xs text-muted-foreground font-black uppercase tracking-[0.2em]">Neural Core v2.0</p>
-               <p className="text-xs text-muted-foreground font-medium italic">Dhaka Innovation Node</p>
-            </div>
+            
           </div>
 
           {/* Navigation Columns */}
           <div>
             <h4 className="text-[10px] font-black uppercase tracking-[0.4em] text-foreground mb-10">Ecosystem</h4>
             <ul className="space-y-6">
-              <li><Link href="/about" className="text-sm text-muted-foreground hover:text-primary transition-all font-bold group flex items-center gap-2">Origins <ArrowUpRight size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" /></Link></li>
-              <li><Link href="/solutions" className="text-sm text-muted-foreground hover:text-primary transition-all font-bold group flex items-center gap-2">Arsenal <ArrowUpRight size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" /></Link></li>
-              <li><Link href="/portfolio" className="text-sm text-muted-foreground hover:text-primary transition-all font-bold group flex items-center gap-2">Archive <ArrowUpRight size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" /></Link></li>
+              <li><Link href="/about" className="text-sm text-muted-foreground hover:text-primary transition-all font-bold group flex items-center gap-2">About <ArrowUpRight size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" /></Link></li>
+              <li><Link href="/solutions" className="text-sm text-muted-foreground hover:text-primary transition-all font-bold group flex items-center gap-2">Solutions <ArrowUpRight size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" /></Link></li>
+              <li><Link href="/portfolio" className="text-sm text-muted-foreground hover:text-primary transition-all font-bold group flex items-center gap-2">Portfolio <ArrowUpRight size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" /></Link></li>
             </ul>
           </div>
 
@@ -73,22 +70,22 @@ export function Footer() {
           <div>
             <h4 className="text-[10px] font-black uppercase tracking-[0.4em] text-foreground mb-10">Frequency</h4>
             <div className="flex gap-4 mb-10">
-              <a href="#" className="w-12 h-12 rounded-2xl bg-muted/30 border border-border/50 flex items-center justify-center hover:bg-foreground hover:text-background transition-all duration-500 shadow-sm">
+              {/* <a href="#" className="w-12 h-12 rounded-2xl bg-muted/30 border border-border/50 flex items-center justify-center hover:bg-foreground hover:text-background transition-all duration-500 shadow-sm">
                 <Twitter size={20} />
-              </a>
-              <a href="#" className="w-12 h-12 rounded-2xl bg-muted/30 border border-border/50 flex items-center justify-center hover:bg-foreground hover:text-background transition-all duration-500 shadow-sm">
+              </a> */}
+              <a href="https://www.linkedin.com/company/intelligentmachineslab" className="w-12 h-12 rounded-2xl bg-muted/30 border border-border/50 flex items-center justify-center hover:bg-foreground hover:text-background transition-all duration-500 shadow-sm">
                 <Linkedin size={20} />
               </a>
-              <a href="#" className="w-12 h-12 rounded-2xl bg-muted/30 border border-border/50 flex items-center justify-center hover:bg-foreground hover:text-background transition-all duration-500 shadow-sm">
+              {/* <a href="#" className="w-12 h-12 rounded-2xl bg-muted/30 border border-border/50 flex items-center justify-center hover:bg-foreground hover:text-background transition-all duration-500 shadow-sm">
                 <Github size={20} />
-              </a>
-              <a href="mailto:contact@intelligentmachines.com" className="w-12 h-12 rounded-2xl bg-muted/30 border border-border/50 flex items-center justify-center hover:bg-foreground hover:text-background transition-all duration-500 shadow-sm">
+              </a> */}
+              <a href="mailto:intelligentmachines@gmail.com" className="w-12 h-12 rounded-2xl bg-muted/30 border border-border/50 flex items-center justify-center hover:bg-foreground hover:text-background transition-all duration-500 shadow-sm">
                 <Mail size={20} />
               </a>
             </div>
             <p className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground leading-loose">
-              transmission@intel.ai <br />
-              Secure L3 Channel
+              intelligentmachines@gmail.com <br />
+        
             </p>
           </div>
         </div>
@@ -96,7 +93,7 @@ export function Footer() {
         {/* Bottom Bar */}
         <div className="pt-12 border-t border-border/10 flex flex-col md:flex-row justify-between items-center gap-8">
           <p className="text-[10px] font-black uppercase tracking-[0.4em] text-muted-foreground/50">
-            © {currentYear} Intelligent Machines // End to End Encryption Active
+            © {currentYear} Intelligent Machines 
           </p>
           <div className="flex gap-12">
             <Link href="#" className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground/50 hover:text-primary transition-colors">Privacy</Link>

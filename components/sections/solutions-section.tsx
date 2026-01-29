@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useRef } from "react"
-import { Globe, MessageSquare, Palette, Sparkles } from "lucide-react"
+import { Smartphone, Globe, MessageSquare, Bot, Palette, Sparkles } from "lucide-react"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { TextReveal } from "@/components/animations/text-reveal"
@@ -10,25 +10,39 @@ gsap.registerPlugin(ScrollTrigger)
 
 const solutions = [
   {
-    icon: Globe,
-    title: "AI Ecosystems",
+    icon: Smartphone,
+    title: "AI Mobile Apps",
     number: "01",
     description:
-      "Engineered digital landscapes that evolve autonomously, delivering hyper-personalized experiences with zero latency.",
+      "Intelligent mobile applications powered by AI that deliver personalized experiences, predictive features, and seamless user interactions across iOS and Android platforms.",
+  },
+  {
+    icon: Globe,
+    title: "AI Website & Software",
+    number: "02",
+    description:
+      "Next-generation web platforms and software solutions enhanced with artificial intelligence for automation, analytics, and adaptive user experiences.",
   },
   {
     icon: MessageSquare,
-    title: "Cognitive Flows",
-    number: "02",
+    title: "AI Chatbot",
+    number: "03",
     description:
-      "Enterprise-grade neural agents that orchestrate your entire customer lifecycle with human-level understanding.",
+      "Conversational AI systems that understand context, learn from interactions, and provide 24/7 customer support with human-like understanding.",
+  },
+  {
+    icon: Bot,
+    title: "AI Agent",
+    number: "04",
+    description:
+      "Autonomous AI agents that execute complex tasks, make intelligent decisions, and orchestrate workflows across your entire business ecosystem.",
   },
   {
     icon: Palette,
-    title: "Generative Identity",
-    number: "03",
+    title: "Custom Website Design",
+    number: "05",
     description:
-      "Transforming brand DNA into dynamic, adaptive design systems that resonate across every digital touchpoint.",
+      "Bespoke website designs tailored to your brand identity, combining stunning aesthetics with cutting-edge functionality and user experience.",
   },
 ]
 
@@ -65,7 +79,7 @@ export function SolutionsSection() {
         <div className="text-center mb-24 flex flex-col items-center">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/5 border border-primary/10 text-primary mb-10">
             <Sparkles size={12} className="text-primary" />
-            <span className="text-[10px] font-black uppercase tracking-[0.2em]">The Arsenal</span>
+            <span className="text-[10px] font-black uppercase tracking-[0.2em]">The Solution</span>
           </div>
           <TextReveal 
             text="Neural Powered" 
@@ -82,7 +96,7 @@ export function SolutionsSection() {
         </div>
 
         {/* Solutions grid */}
-        <div ref={containerRef} className="grid md:grid-cols-3 gap-10">
+        <div ref={containerRef} className="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
           {solutions.map((solution) => (
             <div
               key={solution.title}

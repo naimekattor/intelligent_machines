@@ -21,10 +21,10 @@ export function Navbar() {
   }, [])
 
   const navLinks = [
-    { href: "/about", label: "Origins" },
-    { href: "/solutions", label: "Arsenal" },
-    { href: "/portfolio", label: "Archive" },
-    { href: "/contact", label: "Connect" },
+    { href: "/about", label: "About" },
+    { href: "/solutions", label: "Solutions" },
+    { href: "/portfolio", label: "Portfolio" },
+    { href: "/contact", label: "Contact" },
   ]
 
   return (
@@ -45,12 +45,12 @@ export function Navbar() {
         <div className="flex items-center justify-between">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-4 group">
-            <div className="w-12 h-12 rounded-2xl bg-foreground flex items-center justify-center group-hover:rotate-[360deg] transition-all duration-1000 shadow-2xl shadow-foreground/20">
+            {/* <div className="w-12 h-12 rounded-2xl bg-foreground flex items-center justify-center group-hover:rotate-[360deg] transition-all duration-1000 shadow-2xl shadow-foreground/20">
               <Command size={24} className="text-background" />
-            </div>
+            </div> */}
             <div className="hidden sm:block">
               <span className="font-black tracking-tight text-foreground block text-lg">Intelligent Machines</span>
-              <span className="text-[8px] font-black uppercase tracking-[0.4em] text-primary/70 block -mt-1">Neural Core v2.0</span>
+              {/* <span className="text-[8px] font-black uppercase tracking-[0.4em] text-primary/70 block -mt-1">Neural Core v2.0</span> */}
             </div>
           </Link>
 
@@ -77,7 +77,7 @@ export function Navbar() {
           </div>
 
           {/* Right side */}
-          <div className="flex items-center gap-6">
+          {/* <div className="flex items-center gap-6">
             <div className="hidden sm:block">
               <ThemeToggle />
             </div>
@@ -85,10 +85,9 @@ export function Navbar() {
               href="/contact"
               className="hidden lg:inline-flex items-center gap-2 px-8 py-3 text-[10px] font-black uppercase tracking-[0.2em] bg-foreground text-background rounded-2xl hover:bg-primary transition-all hover:scale-[1.05] active:scale-95 shadow-xl shadow-foreground/5 group"
             >
-              Initiate
+              Contact
               <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
             </Link>
-            {/* Mobile menu button */}
             <button
               onClick={() => setIsOpen(!isOpen)}
               className="md:hidden p-3 rounded-2xl bg-muted/30 border border-border/50 text-foreground"
@@ -96,7 +95,7 @@ export function Navbar() {
             >
               {isOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
-          </div>
+          </div> */}
         </div>
 
         {/* Mobile Navigation */}
@@ -132,7 +131,7 @@ export function Navbar() {
                 onClick={() => setIsOpen(false)}
                 className="flex items-center justify-center h-20 text-sm font-black uppercase tracking-widest bg-foreground text-background rounded-3xl hover:bg-primary transition-colors"
                 >
-                Initiate
+                Contact
               </Link>
             </div>
           </div>

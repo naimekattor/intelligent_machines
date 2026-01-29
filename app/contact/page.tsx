@@ -100,7 +100,7 @@ export default function ContactPage() {
                     </div>
                     <div>
                       <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground mb-2">Digital HQ</h3>
-                      <p className="text-2xl font-black text-foreground group-hover:text-primary transition-colors duration-500">naimekattor@gmail.com</p>
+                      <p className="text-xl font-black text-foreground group-hover:text-primary transition-colors duration-500">intelligentmachines@gmail.com</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-8 group">
@@ -109,7 +109,7 @@ export default function ContactPage() {
                     </div>
                     <div>
                       <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground mb-2">Voice Comms</h3>
-                      <p className="text-2xl font-black text-foreground group-hover:text-primary transition-colors duration-500">+880 1XXX-XXXXXX</p>
+                      <p className="text-xl font-black text-foreground group-hover:text-primary transition-colors duration-500">+880 1XXX-XXXXXX</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-8 group">
@@ -118,7 +118,7 @@ export default function ContactPage() {
                     </div>
                     <div>
                       <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground mb-2">Physical Node</h3>
-                      <p className="text-2xl font-black text-foreground group-hover:text-primary transition-colors duration-500">Dhaka, Bangladesh</p>
+                      <p className="text-xl font-black text-foreground group-hover:text-primary transition-colors duration-500">Dhaka, Bangladesh</p>
                     </div>
                   </div>
                 </div>
@@ -209,7 +209,7 @@ export default function ContactPage() {
                         </div>
                       ) : (
                         <div className="relative z-10 flex items-center gap-4">
-                          Initiate Sequence
+                          Send
                           <Send size={24} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
                         </div>
                       )}

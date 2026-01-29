@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
-import { Globe, Bot, Workflow, Palette, Database, Cpu, Sparkles, ArrowRight } from "lucide-react"
+import { Smartphone, Globe, MessageSquare, Bot, Palette, Sparkles, ArrowRight } from "lucide-react"
 import Link from "next/link"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
@@ -13,46 +13,39 @@ gsap.registerPlugin(ScrollTrigger)
 
 const solutions = [
   {
-    icon: Globe,
-    title: "AI E-Commerce Platform",
+    icon: Smartphone,
+    title: "AI Mobile Apps",
     description:
-      "Transform your retail experience with neural-powered inventory management and hyper-personalized consumer journeys that evolve with every click.",
-    features: ["Predictive Analytics", "Dynamic Pricing", "Global Scale", "SEO Neural Engine"],
+      "Intelligent mobile applications powered by AI that deliver personalized experiences, predictive features, and seamless user interactions across iOS and Android platforms.",
+    features: ["iOS & Android", "Predictive AI", "Real-time Sync", "Offline Support"],
+  },
+  {
+    icon: Globe,
+    title: "AI Website & Software",
+    description:
+      "Next-generation web platforms and software solutions enhanced with artificial intelligence for automation, analytics, and adaptive user experiences.",
+    features: ["Smart Analytics", "Auto Optimization", "Cloud Native", "API Integration"],
+  },
+  {
+    icon: MessageSquare,
+    title: "AI Chatbot",
+    description:
+      "Conversational AI systems that understand context, learn from interactions, and provide 24/7 customer support with human-like understanding.",
+    features: ["Intent Recognition", "Multi-Language", "Sentiment Analysis", "24/7 Support"],
   },
   {
     icon: Bot,
-    title: "Cognitive Chatbots",
+    title: "AI Agent",
     description:
-      "Deploy conversational agents that don't just reply, but understand intent. Human-like interaction powered by the latest large language models.",
-    features: ["Intent Recognition", "Multi-Modal", "Sentiment Analysis", "NPS Growth"],
-  },
-  {
-    icon: Workflow,
-    title: "Neural Automation",
-    description:
-      "Bridge the gap between complexity and efficiency. Our agents orchestrate your entire enterprise workflow with zero latency.",
-    features: ["Zero-Touch Ops", "Self-Healing flows", "Smart RPAs", "ERP Integration"],
+      "Autonomous AI agents that execute complex tasks, make intelligent decisions, and orchestrate workflows across your entire business ecosystem.",
+    features: ["Task Automation", "Smart Workflows", "Decision Making", "ERP Integration"],
   },
   {
     icon: Palette,
-    title: "Dynamic Design UX",
+    title: "Custom Website Design",
     description:
-      "Generative interfaces that adapt to the user's emotional state and behavioral patterns for maximum engagement and conversion.",
-    features: ["Adaptable UI", "Generative Assets", "Style Matching", "Design Systems"],
-  },
-  {
-    icon: Database,
-    title: "Autonomous Data",
-    description:
-      "Database infrastructures that organize themselves. Automated sharding, indexing, and security that stays ahead of the curve.",
-    features: ["Auto-Indexing", "Threat Neutralization", "Infinite Scale", "Query Optimization"],
-  },
-  {
-    icon: Cpu,
-    title: "Custom AI Core",
-    description:
-      "proprietary machine learning models built from the ground up for your specific business logic and industry requirements.",
-    features: ["Model Training", "Edge Deployment", "Vector DBs", "RAG Systems"],
+      "Bespoke website designs tailored to your brand identity, combining stunning aesthetics with cutting-edge functionality and user experience.",
+    features: ["Brand Identity", "Responsive Design", "UX Optimization", "Design Systems"],
   },
 ]
 

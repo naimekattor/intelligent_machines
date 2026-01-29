@@ -58,7 +58,7 @@ export function ContactSection() {
         {/* Massive Island Container */}
         <div 
           ref={containerRef}
-          className="relative overflow-hidden rounded-[4rem] bg-muted/20 border border-border/50 p-12 sm:p-24 lg:p-32"
+          className="relative overflow-hidden rounded-[4rem] bg-muted/20 border border-border/50 p-12 "
         >
           {/* Subtle Grid Background */}
           <div className="absolute inset-0 bg-[radial-gradient(var(--border)_1px,transparent_1px)] bg-[size:40px_40px] opacity-[0.1]" />
@@ -94,7 +94,7 @@ export function ContactSection() {
                   </div>
                   <div>
                     <p className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] mb-1">Direct HQ</p>
-                    <p className="text-2xl font-black text-foreground group-hover:text-primary transition-colors duration-500">hello@intelligentmachines.ai</p>
+                    <p className="text-xl font-black text-foreground group-hover:text-primary transition-colors duration-500">intelligentmachines@gmail.com</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-6 group cursor-pointer">
@@ -103,14 +103,14 @@ export function ContactSection() {
                   </div>
                   <div>
                     <p className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] mb-1">Neural Core</p>
-                    <p className="text-2xl font-black text-foreground group-hover:text-primary transition-colors duration-500">Available 24/7</p>
+                    <p className="text-xl font-black text-foreground group-hover:text-primary transition-colors duration-500">Available 24/7</p>
                   </div>
                 </div>
               </div>
             </div>
 
             {/* Form Side */}
-            <div className="bg-background rounded-[3.5rem] p-10 sm:p-16 border border-border/60 shadow-2xl shadow-primary/5">
+            <div className="">
               {isSubmitted ? (
                 <div className="text-center py-20">
                   <div className="w-24 h-24 rounded-full bg-primary/5 flex items-center justify-center mx-auto mb-10 border border-primary/20">
@@ -130,7 +130,7 @@ export function ContactSection() {
                   <div className="grid sm:grid-cols-2 gap-10">
                     <div className="space-y-4">
                       <label htmlFor="name" className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] ml-2">
-                        Legal Identity
+                        Name
                       </label>
                       <input
                         type="text"
@@ -144,7 +144,7 @@ export function ContactSection() {
                     </div>
                     <div className="space-y-4">
                       <label htmlFor="email" className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] ml-2">
-                        Secure Email
+                         Email
                       </label>
                       <input
                         type="email"
@@ -160,7 +160,7 @@ export function ContactSection() {
 
                   <div className="space-y-4">
                     <label htmlFor="message" className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] ml-2">
-                      System Requirements
+                       Requirements
                     </label>
                     <textarea
                       id="message"
@@ -181,11 +181,11 @@ export function ContactSection() {
                     {isSubmitting ? (
                        <div className="flex items-center justify-center gap-3">
                         <div className="w-6 h-6 border-4 border-background/30 border-t-background rounded-full animate-spin" />
-                        Encrypting...
+                        Sending...
                        </div>
                     ) : (
                       <div className="relative z-10 flex items-center justify-center gap-4">
-                        Initiate Sequence
+                        Send
                         <Send size={24} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
                       </div>
                     )}

@@ -133,7 +133,7 @@ export function HeroSection() {
       </div>
 
       {/* Scroll indicator */}
-      <div className="scroll-indicator absolute bottom-12 left-1/2 -translate-x-1/2">
+      <div className="scroll-indicator absolute bottom-0 left-1/2 -translate-x-1/2">
         <div className="w-7 h-12 rounded-full border-2 border-border flex items-start justify-center p-2 backdrop-blur-sm">
           <div className="w-1.5 h-3 bg-primary rounded-full animate-bounce" />
         </div>

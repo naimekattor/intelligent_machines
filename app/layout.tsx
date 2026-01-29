@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   title: "Intelligent Machines | AI-Powered Digital Solutions",
   description:
     "Intelligent Machines turns ideas into smart, automated digital experiences. Building the future with AI websites and smart solutions.",
-    generator: 'v0.app'
+    icons:"/favico.png"
 }
 
 export default function RootLayout({
