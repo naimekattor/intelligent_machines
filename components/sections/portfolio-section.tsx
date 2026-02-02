@@ -1,81 +1,84 @@
 "use client"
 
-import { Sparkles, ArrowUpRight } from "lucide-react"
+import { ArrowRight, ExternalLink } from "lucide-react"
 import Link from "next/link"
-import { TextReveal } from "@/components/animations/text-reveal"
 import { PortfolioCard } from "@/components/portfolio-card"
 
 const portfolioItems = [
   {
-    slug: "ecommerce-platform",
-    title: "Eco-Smart Commerce",
-    category: "AI E-Commerce",
-    description: "Next-generation retail experience powered by predictive inventory and hyper-personalized consumer journeys.",
-    image: "/minimal-ecommerce-website-with-products-clean-whit.jpg",
-    color: "bg-[#0A0A0A]",
-    accent: "text-emerald-500",
-  },
+  slug: "fullstack-blog",
+  title: "Full Stack Blog",
+  category: "Blog Site",
+  description: "A full-stack blog platform built with Next.js and Supabase, featuring authentication, dynamic content management, and a fast, responsive user experience.",
+  image: "/portfolio/blog.png",
+  color: "bg-[#18494d]",
+  accent: "text-accent",
+}
+,
   {
     slug: "healthcare-dashboard",
     title: "Neuro-Health Suite",
     category: "Bio-Analytics",
-    description: "Decoding complex biological data into actionable patient insights using advanced neural networks.",
+    description: "Decoding complex biological data into actionable patient insights.",
     image: "/healthcare-app-interface-clean-modern-medical-desi.jpg",
-    color: "bg-[#0F172A]",
-    accent: "text-blue-500",
+    color: "bg-[#18494d]",
+    accent: "text-accent",
   },
   {
     slug: "finance-app",
     title: "Quantum Wealth",
     category: "Fintech",
-    description: "Autonomous wealth management that evolves with global market shifts in real-time.",
+    description: "Autonomous wealth management that evolves with global market shifts.",
     image: "/finance-app-dashboard-with-graphs-and-statistics-m.jpg",
-    color: "bg-[#1E1B4B]",
-    accent: "text-indigo-500",
+    color: "bg-[#18494d]",
+    accent: "text-accent",
   },
 ]
 
 export function PortfolioSection() {
   return (
-    <section id="portfolio" className="py-40 bg-background overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+    <section id="portfolio" className="py-24 bg-background">
+      <div className="container mx-auto px-6 max-w-7xl">
         {/* Section Header */}
-        <div className="mb-32">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/5 border border-primary/10 text-primary mb-12">
-            <Sparkles size={12} className="text-primary" />
-            <span className="text-[10px] font-black uppercase tracking-[0.2em]">Latest Masterpieces</span>
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16">
+          <div className="max-w-2xl">
+            <h2 className="text-sm font-bold uppercase tracking-widest text-accent mb-4">Case Studies</h2>
+            <h3 className="text-2xl sm:text-4xl font-bold text-primary mb-6">
+              Engineering <span className="text-accent underline decoration-4 underline-offset-8">Real-World</span> Impact.
+            </h3>
+            <p className="text-lg text-muted-foreground font-medium">
+              Explore how we've helped businesses across various industries scale their operations with intelligent software solutions.
+            </p>
           </div>
-          <div className="max-w-4xl">
-            <TextReveal 
-              text="Engineered for Impact," 
-              className="text-4xl md:text-8xl font-black text-foreground mb-4"
-            />
-            <TextReveal 
-              text="Selected Projects." 
-              delay={0.2}
-              className="text-4xl md:text-8xl font-black text-muted-foreground/30 italic"
-            />
-          </div>
+          <Link 
+            href="/portfolio" 
+            className="inline-flex items-center text-sm font-bold text-primary hover:text-accent transition-colors pb-2 border-b-2 border-primary/10 hover:border-accent"
+          >
+            View All Projects
+            <ArrowRight size={18} className="ml-2" />
+          </Link>
         </div>
 
-        {/* Portfolio Stack */}
-        <div className="flex flex-col gap-32 sm:gap-40">
+        {/* Portfolio Grid */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {portfolioItems.map((item) => (
             <PortfolioCard key={item.slug} {...item} />
           ))}
         </div>
 
-        {/* View All CTA */}
-        <div className="mt-40 text-center">
-          <Link 
-            href="/portfolio" 
-            className="group relative inline-flex items-center gap-6 text-3xl md:text-5xl font-black hover:text-primary transition-colors duration-500"
-          >
-            <span>Explore The Showreel</span>
-            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full border border-border flex items-center justify-center group-hover:border-primary group-hover:bg-primary group-hover:text-background group-hover:translate-x-4 transition-all duration-700 ease-out">
-              <ArrowUpRight size={32} />
-            </div>
-          </Link>
+        {/* Global CTA Placeholder */}
+        <div className="mt-20 p-12 rounded-2xl bg-secondary/50 border border-border text-center">
+            <h4 className="text-3xl font-bold text-primary mb-4">Have a project in mind?</h4>
+            <p className="text-lg text-muted-foreground mb-8 max-w-xl mx-auto">
+                Connect with our team to discuss your requirements and get a free project roadmap.
+            </p>
+            <Link 
+                href="/contact" 
+                className="inline-flex items-center px-8 py-4 bg-primary text-white rounded-md font-bold hover:bg-primary/90 transition-all shadow-md active:scale-95"
+            >
+                Book A Free Consultation
+                <ExternalLink size={18} className="ml-2" />
+            </Link>
         </div>
       </div>
     </section>

@@ -4,23 +4,19 @@ import type React from "react"
 import { useState, useEffect, useRef } from "react"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
-import { Label } from "@/components/ui/label"
 import { Mail, MapPin, Phone, Send, CheckCircle, Sparkles } from "lucide-react"
+import { toast } from "sonner"
 import gsap from "gsap"
-import { TextReveal } from "@/components/animations/text-reveal"
 
 export default function ContactPage() {
-  const [isSubmitting, setIsSubmitting] = useState(false)
-  const [isSubmitted, setIsSubmitted] = useState(false)
   const [formData, setFormData] = useState({
     name: "",
     email: "",
-    company: "",
+    subject: "",
     message: "",
   })
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [isSubmitted, setIsSubmitted] = useState(false)
 
   const containerRef = useRef<HTMLDivElement>(null)
 
@@ -29,194 +25,197 @@ export default function ContactPage() {
     if (!container) return
 
     gsap.fromTo(
-      container.querySelectorAll(".reveal-fade"),
-      { y: 40, opacity: 0 },
-      { y: 0, opacity: 1, duration: 1.2, stagger: 0.1, ease: "power4.out" }
+      container.querySelectorAll(".reveal-up"),
+      { y: 30, opacity: 0 },
+      {
+        y: 0,
+        opacity: 1,
+        duration: 1.2,
+        stagger: 0.1,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: container,
+          start: "top 80%",
+        },
+      }
     )
   }, [])
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setIsSubmitting(true)
-    // Simulate form submission
-    await new Promise((resolve) => setTimeout(resolve, 2000))
-    setIsSubmitting(false)
-    setIsSubmitted(true)
-    setFormData({ name: "", email: "", company: "", message: "" })
+
+    try {
+      const response = await fetch("/api/send-email", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      })
+
+      const data = await response.json()
+
+      if (!response.ok) {
+        throw new Error(data.error || "Failed to send message")
+      }
+
+      setIsSubmitted(true)
+      setFormData({ name: "", email: "", subject: "", message: "" })
+      toast.success("Message sent successfully!")
+    } catch (error) {
+      console.error("Error sending email:", error)
+      toast.error("Failed to send message. Please try again.")
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   return (
-    <main className="min-h-screen bg-background text-foreground">
+    <main className="min-h-screen bg-background">
       <Navbar />
 
       {/* Hero Section */}
-      <section className="pt-40 pb-32 px-6 lg:px-8 relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(var(--border)_1px,transparent_1px)] bg-[size:50px_50px] opacity-[0.1] -z-10" />
-        <div className="max-w-7xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/5 border border-primary/10 text-primary mb-12">
-            <Sparkles size={14} className="text-primary" />
-            <span className="text-[10px] font-black uppercase tracking-[0.2em]">Open Channels</span>
+      <section className="pt-40 pb-24 px-6 lg:px-8 relative overflow-hidden bg-background">
+        <div className="absolute inset-0 bg-[radial-gradient(var(--border)_1px,transparent_1px)] bg-[size:40px_40px] opacity-[0.05] -z-10" />
+        <div className="container mx-auto max-w-7xl">
+          <div className="max-w-4xl mx-auto text-center">
+            <h2 className="text-sm font-bold uppercase tracking-widest text-accent mb-6 flex items-center justify-center gap-3">
+              <Sparkles size={14} />
+              Open Channels
+            </h2>
+            <h1 className="text-2xl sm:text-4xl  font-bold text-primary mb-8 leading-tight">
+              Let's Materialize Your <br />
+              <span className="text-accent underline decoration-4 underline-offset-8">Digital Legacy.</span>
+            </h1>
+            <p className="text-xl text-muted-foreground leading-relaxed max-w-3xl mx-auto font-medium">
+              The bridge between vision and reality is engineering. Tell us about your next masterpiece.
+            </p>
           </div>
-          
-          <div className="mb-12 flex flex-col items-center">
-            <TextReveal 
-              text="Let's Materialize" 
-              className="text-5xl md:text-9xl font-black text-foreground mb-4 justify-center"
-            />
-            <TextReveal 
-              text="Your Digital Legacy." 
-              delay={0.2}
-              className="text-5xl md:text-9xl font-black text-muted-foreground/30 italic justify-center"
-            />
-          </div>
-
-          <p className="text-xl md:text-3xl text-muted-foreground leading-relaxed max-w-4xl mx-auto font-medium">
-            The bridge between vision and reality is engineering. Tell us about your next masterpiece.
-          </p>
         </div>
       </section>
 
-      {/* Contact Island */}
-      <section ref={containerRef} className="pb-40 px-6 lg:px-8">
-        <div className="reveal-fade max-w-7xl mx-auto bg-card border border-border/50 rounded-[4rem] overflow-hidden shadow-2xl shadow-primary/5">
-          <div className="grid lg:grid-cols-2">
-            {/* Contact Info Sidebar */}
-            <div className="bg-muted/20 p-12 sm:p-24 border-b lg:border-b-0 lg:border-r border-border/50 relative overflow-hidden">
-              <div className="absolute inset-0 bg-[radial-gradient(circle,var(--border)_1px,transparent_1px)] bg-[size:32px_32px] opacity-[0.1]" />
-              
-              <div className="relative z-10">
-                <h2 className="text-sm font-black uppercase tracking-[0.3em] text-primary mb-12 flex items-center gap-4">
-                  <div className="w-12 h-[1px] bg-primary/30" />
-                  Direct Access
-                </h2>
-                <p className="text-2xl font-bold text-foreground mb-16 leading-tight">
-                  We prioritize deep collaboration and rapid engineering cycles.
-                </p>
+      {/* Contact Section */}
+      <section className="pb-24 px-6 lg:px-8">
+        <div ref={containerRef} className="container mx-auto max-w-7xl">
+          <div className="grid lg:grid-cols-2 gap-20">
+            {/* Info Side */}
+            <div className="reveal-up">
+              <h3 className="text-sm font-bold uppercase tracking-widest text-accent mb-4">Direct HQ</h3>
+              <p className="text-2xl font-bold text-primary mb-12 leading-tight max-w-md">
+                We prioritize deep collaboration and rapid engineering cycles.
+              </p>
 
-                <div className="space-y-12">
-                  <div className="flex items-start gap-8 group">
-                    <div className="w-16 h-16 rounded-2xl bg-background border border-border flex items-center justify-center group-hover:bg-primary group-hover:border-primary transition-all duration-700">
-                      <Mail className="w-8 h-8 text-foreground group-hover:text-background transition-colors" />
-                    </div>
-                    <div>
-                      <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground mb-2">Digital HQ</h3>
-                      <p className="text-xl font-black text-foreground group-hover:text-primary transition-colors duration-500">intelligentmachines@gmail.com</p>
-                    </div>
+              <div className="space-y-8">
+                <div className="flex items-start gap-6">
+                  <div className="w-12 h-12 rounded-lg bg-primary/5 flex items-center justify-center text-primary shrink-0">
+                    <Mail size={20} />
                   </div>
-                  <div className="flex items-start gap-8 group">
-                    <div className="w-16 h-16 rounded-2xl bg-background border border-border flex items-center justify-center group-hover:bg-primary group-hover:border-primary transition-all duration-700">
-                      <Phone className="w-8 h-8 text-foreground group-hover:text-background transition-colors" />
-                    </div>
-                    <div>
-                      <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground mb-2">Voice Comms</h3>
-                      <p className="text-xl font-black text-foreground group-hover:text-primary transition-colors duration-500">+880 1XXX-XXXXXX</p>
-                    </div>
+                  <div>
+                    <h4 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground mb-1">Email Us</h4>
+                    <p className="text-sm font-semibold text-primary">naimekattor@gmail.com</p>
                   </div>
-                  <div className="flex items-start gap-8 group">
-                    <div className="w-16 h-16 rounded-2xl bg-background border border-border flex items-center justify-center group-hover:bg-primary group-hover:border-primary transition-all duration-700">
-                      <MapPin className="w-8 h-8 text-foreground group-hover:text-background transition-colors" />
-                    </div>
-                    <div>
-                      <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground mb-2">Physical Node</h3>
-                      <p className="text-xl font-black text-foreground group-hover:text-primary transition-colors duration-500">Dhaka, Bangladesh</p>
-                    </div>
+                </div>
+                <div className="flex items-start gap-6">
+                  <div className="w-12 h-12 rounded-lg bg-primary/5 flex items-center justify-center text-primary shrink-0">
+                    <MapPin size={20} />
+                  </div>
+                  <div>
+                    <h4 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground mb-1">Visit Us</h4>
+                    <p className="text-sm font-semibold text-primary">Dhaka, Bangladesh</p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-6">
+                  <div className="w-12 h-12 rounded-lg bg-primary/5 flex items-center justify-center text-primary shrink-0">
+                    <Phone size={20} />
+                  </div>
+                  <div>
+                    <h4 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground mb-1">Call Us</h4>
+                    <p className="text-sm font-semibold text-primary">+880 1851613453</p>
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Form Area */}
-            <div className="p-12 sm:p-24 bg-background relative">
+            {/* Form Side */}
+            <div className="reveal-up">
               {isSubmitted ? (
-                <div className="h-full flex flex-col items-center justify-center text-center py-20">
-                  <div className="w-24 h-24 rounded-full bg-primary/5 flex items-center justify-center mb-10 border border-primary/20">
-                    <CheckCircle className="w-12 h-12 text-primary" />
+                <div className="h-full flex flex-col items-center justify-center text-center p-10 bg-secondary/30 rounded-2xl border border-border/50">
+                  <div className="w-20 h-20 rounded-full bg-accent/10 flex items-center justify-center mb-6">
+                    <CheckCircle size={32} className="text-accent" />
                   </div>
-                  <h3 className="text-4xl font-black text-foreground mb-6 tracking-tight">Transmission Received</h3>
-                  <p className="text-xl text-muted-foreground mb-12 max-w-sm font-medium">
-                    Your brief has been vectorized. Our lead engineer will contact you shortly.
+                  <h4 className="text-3xl font-bold text-primary mb-4">Transmission Received</h4>
+                  <p className="text-muted-foreground font-medium mb-8">
+                    Your brief has been vectorized. Our lead engineer will contact you within 24 hours.
                   </p>
-                  <Button 
-                    variant="outline" 
+                  <button 
                     onClick={() => setIsSubmitted(false)}
-                    className="rounded-2xl px-12 h-16 font-black text-sm uppercase tracking-widest border-2"
+                    className="font-bold text-primary hover:text-accent transition-colors"
                   >
-                    Send Another manifesto
-                  </Button>
+                    Send another message
+                  </button>
                 </div>
               ) : (
-                <div className="h-full flex flex-col">
-                  <h2 className="text-sm font-black uppercase tracking-[0.3em] text-primary mb-12 flex items-center gap-4">
-                    <div className="w-12 h-[1px] bg-primary/30" />
-                    Project Brief
-                  </h2>
-                  <form onSubmit={handleSubmit} className="space-y-10">
-                    <div className="grid sm:grid-cols-2 gap-10">
-                      <div className="space-y-4">
-                        <Label htmlFor="name" className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground ml-2">Legal Identity</Label>
-                        <Input
-                          id="name"
-                          placeholder="John Doe"
-                          className="h-16 rounded-2xl border-border/50 bg-muted/20 focus:bg-background focus:ring-2 focus:ring-primary/20 transition-all text-lg font-medium px-6"
-                          value={formData.name}
-                          onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                          required
-                        />
-                      </div>
-                      <div className="space-y-4">
-                        <Label htmlFor="email" className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground ml-2">Secure Email</Label>
-                        <Input
-                          id="email"
-                          type="email"
-                          placeholder="john@vision.com"
-                          className="h-16 rounded-2xl border-border/50 bg-muted/20 focus:bg-background focus:ring-2 focus:ring-primary/20 transition-all text-lg font-medium px-6"
-                          value={formData.email}
-                          onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                          required
-                        />
-                      </div>
-                    </div>
-                    <div className="space-y-4">
-                      <Label htmlFor="company" className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground ml-2">Strategic Entity</Label>
-                      <Input
-                        id="company"
-                        placeholder="Your Organization"
-                        className="h-16 rounded-2xl border-border/50 bg-muted/20 focus:bg-background focus:ring-2 focus:ring-primary/20 transition-all text-lg font-medium px-6"
-                        value={formData.company}
-                        onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                      />
-                    </div>
-                    <div className="space-y-4">
-                      <Label htmlFor="message" className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground ml-2">System Requirements</Label>
-                      <Textarea
-                        id="message"
-                        placeholder="Describe your vision and the intelligence required..."
-                        className="min-h-[200px] rounded-[2rem] border-border/50 bg-muted/20 focus:bg-background focus:ring-2 focus:ring-primary/20 transition-all text-lg font-medium px-6 py-6 resize-none"
-                        value={formData.message}
-                        onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                <form onSubmit={handleSubmit} className="space-y-6">
+                  <div className="grid sm:grid-cols-2 gap-6">
+                    <div className="space-y-2">
+                      <label htmlFor="name" className="text-sm font-bold text-primary ml-1">Name</label>
+                      <input
+                        type="text"
+                        id="name"
                         required
+                        value={formData.name}
+                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                        className="w-full px-5 py-3 rounded-lg bg-background border border-border text-foreground placeholder:text-muted-foreground/40 focus:border-accent focus:ring-1 focus:ring-accent outline-none transition-all font-medium"
+                        placeholder="John Doe"
                       />
                     </div>
-                    <Button 
-                      type="submit" 
-                      className="group relative w-full h-20 rounded-2xl bg-foreground text-background font-black text-xl uppercase tracking-widest hover:opacity-90 transition-all shadow-2xl shadow-foreground/20 overflow-hidden" 
-                      disabled={isSubmitting}
-                    >
-                      {isSubmitting ? (
-                        <div className="flex items-center gap-3">
-                           <div className="w-6 h-6 border-4 border-background/30 border-t-background rounded-full animate-spin" />
-                           Encrypting...
-                        </div>
-                      ) : (
-                        <div className="relative z-10 flex items-center gap-4">
-                          Send
-                          <Send size={24} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-                        </div>
-                      )}
-                      <div className="absolute inset-0 bg-gradient-to-r from-primary/30 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000" />
-                    </Button>
-                  </form>
-                </div>
+                    <div className="space-y-2">
+                      <label htmlFor="email" className="text-sm font-bold text-primary ml-1">Email</label>
+                      <input
+                        type="email"
+                        id="email"
+                        required
+                        value={formData.email}
+                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                        className="w-full px-5 py-3 rounded-lg bg-background border border-border text-foreground placeholder:text-muted-foreground/40 focus:border-accent focus:ring-1 focus:ring-accent outline-none transition-all font-medium"
+                        placeholder="john@vision.com"
+                      />
+                    </div>
+                  </div>
+                  <div className="space-y-2">
+                    <label htmlFor="subject" className="text-sm font-bold text-primary ml-1">Subject</label>
+                    <input
+                      type="text"
+                      id="subject"
+                      required
+                      value={formData.subject}
+                      onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+                      className="w-full px-5 py-3 rounded-lg bg-background border border-border text-foreground placeholder:text-muted-foreground/40 focus:border-accent focus:ring-1 focus:ring-accent outline-none transition-all font-medium"
+                      placeholder="How can we help?"
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <label htmlFor="message" className="text-sm font-bold text-primary ml-1">Requirements</label>
+                    <textarea
+                      id="message"
+                      required
+                      rows={4}
+                      value={formData.message}
+                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                      className="w-full px-5 py-4 rounded-lg bg-background border border-border text-foreground placeholder:text-muted-foreground/40 focus:border-accent focus:ring-1 focus:ring-accent outline-none transition-all font-medium resize-none"
+                      placeholder="Describe your vision and the intelligence required..."
+                    />
+                  </div>
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="w-full py-4 rounded-lg bg-primary text-white font-bold text-lg hover:bg-primary/90 transition-all shadow-lg flex items-center justify-center gap-3 disabled:opacity-70"
+                  >
+                    {isSubmitting ? "Sending..." : "Send Message"}
+                    {!isSubmitting && <Send size={20} />}
+                  </button>
+                </form>
               )}
             </div>
           </div>

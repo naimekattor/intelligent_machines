@@ -1,120 +1,102 @@
 "use client"
 
 import { useEffect, useRef } from "react"
-import { Target, Eye, Sparkles } from "lucide-react"
+import { Target, Eye, Users, Zap } from "lucide-react"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
-import { TextReveal } from "@/components/animations/text-reveal"
 
 gsap.registerPlugin(ScrollTrigger)
 
 export function AboutSection() {
-  const sectionRef = useRef<HTMLElement>(null)
   const containerRef = useRef<HTMLDivElement>(null)
-  const cardsRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    const cards = cardsRef.current
     const container = containerRef.current
+    if (!container) return
 
-    if (!cards || !container) return
-
-    // Entrance Animation for the main container
     gsap.fromTo(
-      container,
-      { y: 100, opacity: 0, scale: 0.98 },
+      container.querySelectorAll(".reveal-up"),
+      { y: 30, opacity: 0 },
       {
         y: 0,
         opacity: 1,
-        scale: 1,
-        duration: 1.8,
-        ease: "power4.out",
+        duration: 1.2,
+        stagger: 0.15,
+        ease: "power3.out",
         scrollTrigger: {
           trigger: container,
-          start: "top 90%",
-        },
-      }
-    )
-
-    // Entrance Animation for Mission/Vision Cards
-    gsap.fromTo(
-      cards.children,
-      { y: 60, opacity: 0 },
-      {
-        y: 0,
-        opacity: 1,
-        duration: 1.5,
-        stagger: 0.2,
-        ease: "power4.out",
-        scrollTrigger: {
-          trigger: cards,
-          start: "top 85%",
+          start: "top 80%",
         },
       }
     )
   }, [])
 
+  const features = [
+    {
+      icon: <Target className="w-6 h-6" />,
+      title: "Precision Engineering",
+      description: "We deliver high-quality code and robust architectures that scale with your business growth."
+    },
+    {
+      icon: <Users className="w-6 h-6" />,
+      title: "Vetted Tech Talent",
+      description: "Access the top 3% of engineering talent across various stacks and domains."
+    },
+    {
+      icon: <Zap className="w-6 h-6" />,
+      title: "AI-Driven Workflows",
+      description: "We integrate artificial intelligence to optimize development speed and operational efficiency."
+    },
+    {
+      icon: <Eye className="w-6 h-6" />,
+      title: "Full Transparency",
+      description: "Real-time tracking and clear communication throughout the entire development lifecycle."
+    }
+  ]
+
   return (
-    <section 
-      ref={sectionRef} 
-      id="about" 
-      className="py-32 bg-background overflow-hidden"
-    >
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        {/* Main "Card-in-Card" Container */}
-        <div 
-          ref={containerRef}
-          className="relative overflow-hidden rounded-[4rem] bg-muted/20 border border-border/50 p-12 sm:p-24 lg:p-32"
-        >
-          {/* Subtle Grid Background */}
-          <div className="absolute inset-0 bg-[radial-gradient(var(--border)_1px,transparent_1px)] bg-[size:40px_40px] opacity-[0.1]" />
-          
-          <div className="relative z-10">
-            {/* Section header */}
-            <div className="text-center mb-20 flex flex-col items-center">
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-background border border-border text-foreground mb-10">
-                <Sparkles size={12} className="text-primary" />
-                <span className="text-[10px] font-black uppercase tracking-[0.2em]">Our DNA</span>
-              </div>
-              <TextReveal 
-                text="Empowering Digital" 
-                className="text-4xl sm:text-5xl md:text-8xl font-black tracking-tight text-foreground mb-4 justify-center"
-              />
-              <TextReveal 
-                text="Transformation." 
-                delay={0.2}
-                className="text-4xl sm:text-5xl md:text-8xl font-black tracking-tight text-muted-foreground/30 italic mb-10 justify-center"
-              />
-              <p className="text-xl sm:text-2xl text-muted-foreground max-w-2xl mx-auto font-medium leading-relaxed">
-                We believe in the power of neural automation to revolutionize how businesses operate in the next era of web.
-              </p>
-            </div>
-
-            {/* Mission & Vision cards */}
-            <div ref={cardsRef} className="grid md:grid-cols-2 gap-10 max-w-5xl mx-auto">
-              {/* Mission */}
-              <div className="group p-12 rounded-[3.5rem] bg-background border border-border/60 hover:border-primary/30 transition-all duration-700 hover:shadow-2xl hover:shadow-primary/10">
-                <div className="w-16 h-16 rounded-2xl bg-muted flex items-center justify-center mb-10 group-hover:bg-primary group-hover:scale-110 transition-all duration-700">
-                  <Target size={28} className="text-foreground group-hover:text-background transition-colors" />
-                </div>
-                <h3 className="text-3xl font-black text-foreground mb-6 tracking-tight">Our Mission</h3>
-                <p className="text-muted-foreground leading-relaxed text-xl font-medium">
-                  To empower visionaries through intelligent, AI-driven automation that orchestrates complexity into simplicity.
-                </p>
-              </div>
-
-              {/* Vision */}
-              <div className="group p-12 rounded-[3.5rem] bg-background border border-border/60 hover:border-primary/30 transition-all duration-700 hover:shadow-2xl hover:shadow-primary/10">
-                <div className="w-16 h-16 rounded-2xl bg-muted flex items-center justify-center mb-10 group-hover:bg-primary group-hover:scale-110 transition-all duration-700">
-                  <Eye size={28} className="text-foreground group-hover:text-background transition-colors" />
-                </div>
-                <h3 className="text-3xl font-black text-foreground mb-6 tracking-tight">Our Vision</h3>
-                <p className="text-muted-foreground leading-relaxed text-xl font-medium">
-                  To set the peak standard for AI-created digital experiences, defining the threshold of innovation.
-                </p>
-              </div>
-            </div>
+    <section id="about" className="py-24 bg-secondary/30">
+      <div ref={containerRef} className="container mx-auto px-6 max-w-7xl">
+        <div className="grid lg:grid-cols-2 gap-16 items-center mb-10">
+          <div className="reveal-up">
+            <h2 className="text-sm font-bold uppercase tracking-widest text-accent mb-4">Our Approach</h2>
+            <h3 className="text-2xl sm:text-4xl font-bold text-primary mb-6 leading-tight">
+              Driving Innovation Through <span className="text-accent underline decoration-4 underline-offset-8">Intelligent Collaboration.</span>
+            </h3>
+            <p className="text-lg text-muted-foreground leading-relaxed font-medium">
+              At Intelligent Machines, we don't just build software; we architect solutions that empower businesses to lead their industries. Our model combines top-tier tech talent with cutting-edge AI to deliver results 2x faster than traditional methods.
+            </p>
           </div>
+          
+          <div className="reveal-up grid sm:grid-cols-2 gap-6">
+            {features.map((feature, index) => (
+              <div key={index} className="p-4 bg-background border border-border rounded-xl shadow-sm hover:shadow-md transition-shadow">
+                <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary mb-6">
+                  {feature.icon}
+                </div>
+                <h4 className="text-xl font-bold text-primary mb-3">{feature.title}</h4>
+                <p className="text-sm text-muted-foreground font-medium leading-relaxed italic line-clamp-3">
+                    {feature.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Mission/Vision (Simplified) */}
+        <div className="reveal-up grid md:grid-cols-2 gap-8">
+           <div className="p-10 bg-primary text-white rounded-2xl">
+              <h4 className="text-2xl font-bold mb-4">Our Mission</h4>
+              <p className="text-white/80 font-medium leading-relaxed">
+                To simplify the bridge between visionary ideas and technical execution, providing businesses with the ultimate leverage to scale through technology.
+              </p>
+           </div>
+           <div className="p-10 bg-white border-2 border-primary/10 rounded-2xl">
+              <h4 className="text-2xl font-bold text-primary mb-4">Our Vision</h4>
+              <p className="text-muted-foreground font-medium leading-relaxed">
+                To be the world's most trusted partner for offshore engineering and AI integration, setting the standard for quality and transparency.
+              </p>
+           </div>
         </div>
       </div>
     </section>

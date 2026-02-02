@@ -13,24 +13,26 @@ export interface PortfolioItem {
 
 export const portfolioItems: PortfolioItem[] = [
   {
-    slug: "ecommerce-platform",
-    title: "AI E-Commerce Platform",
-    category: "Web Development",
-    image: "/minimal-ecommerce-website-with-products-clean-whit.jpg",
-    description: "A fully automated e-commerce solution with AI-powered product recommendations and dynamic pricing.",
-    fullDescription:
-      "We developed a comprehensive e-commerce platform that leverages artificial intelligence to deliver personalized shopping experiences. The system analyzes user behavior in real-time to provide tailored product recommendations, optimize pricing strategies, and predict inventory needs. The result is a seamless shopping experience that increases conversion rates and customer satisfaction.",
-    features: [
-      "AI product recommendations",
-      "Dynamic pricing engine",
-      "Inventory prediction",
-      "Personalized search",
-      "Automated marketing",
-    ],
-    technologies: ["Next.js", "TensorFlow", "PostgreSQL", "Stripe", "Vercel"],
-    year: "2024",
-    client: "RetailTech Inc.",
-  },
+  slug: "fullstack-blog",
+  title: "Full Stack Blog Platform",
+  category: "Blog Site",
+  image: "/portfolio/blog.png",
+  description:
+    "A modern full-stack blog platform built with Next.js and Supabase, featuring authentication, content management, and high performance.",
+  fullDescription:
+    "We built a scalable full-stack blog platform using Next.js and Supabase that allows creators to publish, manage, and scale content effortlessly. The system includes secure authentication, role-based access, and a clean admin workflow. Optimized for SEO and performance, the platform delivers fast page loads and a smooth reading experience across all devices.",
+  features: [
+    "User authentication & authorization",
+    "Admin dashboard for content management",
+    "Dynamic blog posts with SEO optimization",
+    "Responsive and accessible UI",
+    "Secure database with Supabase",
+  ],
+  technologies: ["Next.js", "Supabase", "PostgreSQL", "Tailwind CSS", "Vercel"],
+  year: "2024",
+  client: "Internal Project",
+}
+,
   {
     slug: "healthcare-dashboard",
     title: "Healthcare Analytics Dashboard",

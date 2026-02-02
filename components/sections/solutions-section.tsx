@@ -1,48 +1,43 @@
 "use client"
 
 import { useEffect, useRef } from "react"
-import { Smartphone, Globe, MessageSquare, Bot, Palette, Sparkles } from "lucide-react"
+import { Smartphone, Globe, MessageSquare, Bot, Palette, ArrowRight } from "lucide-react"
+import Link from "next/link"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
-import { TextReveal } from "@/components/animations/text-reveal"
 
 gsap.registerPlugin(ScrollTrigger)
 
 const solutions = [
   {
     icon: Smartphone,
-    title: "AI Mobile Apps",
-    number: "01",
-    description:
-      "Intelligent mobile applications powered by AI that deliver personalized experiences, predictive features, and seamless user interactions across iOS and Android platforms.",
+    title: "Mobile Architecture",
+    description: "High-performance mobile applications built with scalability and user experience at the core.",
+    link: "/solutions/mobile"
   },
   {
     icon: Globe,
-    title: "AI Website & Software",
-    number: "02",
-    description:
-      "Next-generation web platforms and software solutions enhanced with artificial intelligence for automation, analytics, and adaptive user experiences.",
+    title: "Web Platforms",
+    description: "Enterprise-grade web solutions that drive business logic and complex data workflows.",
+    link: "/solutions/web"
   },
   {
     icon: MessageSquare,
-    title: "AI Chatbot",
-    number: "03",
-    description:
-      "Conversational AI systems that understand context, learn from interactions, and provide 24/7 customer support with human-like understanding.",
+    title: "Conversational AI",
+    description: "Advanced NLP systems that automate customer interactions and internal support.",
+    link: "/solutions/ai"
   },
   {
     icon: Bot,
-    title: "AI Agent",
-    number: "04",
-    description:
-      "Autonomous AI agents that execute complex tasks, make intelligent decisions, and orchestrate workflows across your entire business ecosystem.",
+    title: "Autonomous Agents",
+    description: "Intelligent agents that execute specialized tasks with minimal human intervention.",
+    link: "/solutions/agents"
   },
   {
     icon: Palette,
-    title: "Custom Website Design",
-    number: "05",
-    description:
-      "Bespoke website designs tailored to your brand identity, combining stunning aesthetics with cutting-edge functionality and user experience.",
+    title: "Product Design",
+    description: "User-centric design systems that ensure consistency and premium aesthetics across all platforms.",
+    link: "/solutions/design"
   },
 ]
 
@@ -53,69 +48,75 @@ export function SolutionsSection() {
     const container = containerRef.current
     if (!container) return
 
-    // Cards staggered reveal
     gsap.fromTo(
-      container.children,
-      { y: 60, opacity: 0, scale: 0.98 },
+      container.querySelectorAll(".solution-card"),
+      { y: 30, opacity: 0 },
       {
         y: 0,
         opacity: 1,
-        scale: 1,
-        duration: 1.5,
-        stagger: 0.2,
-        ease: "power4.out",
+        duration: 1.2,
+        stagger: 0.1,
+        ease: "power3.out",
         scrollTrigger: {
           trigger: container,
-          start: "top 85%",
+          start: "top 80%",
         },
       }
     )
   }, [])
 
   return (
-    <section id="solutions" className="py-40 bg-background">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+    <section id="solutions" className="py-24 bg-background">
+      <div className="container mx-auto px-6 max-w-7xl">
         {/* Section header */}
-        <div className="text-center mb-24 flex flex-col items-center">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/5 border border-primary/10 text-primary mb-10">
-            <Sparkles size={12} className="text-primary" />
-            <span className="text-[10px] font-black uppercase tracking-[0.2em]">The Solution</span>
-          </div>
-          <TextReveal 
-            text="Neural Powered" 
-            className="text-4xl sm:text-5xl md:text-8xl font-black tracking-tight text-foreground mb-4 justify-center"
-          />
-          <TextReveal 
-            text="Infrastructures." 
-            delay={0.2}
-            className="text-4xl sm:text-5xl md:text-8xl font-black tracking-tight text-muted-foreground/30 italic mb-10 justify-center"
-          />
-          <p className="text-xl sm:text-2xl text-muted-foreground max-w-2xl mx-auto font-medium leading-relaxed">
-            Cutting-edge tools forged for the visionaries of the next industrial revolution.
+        <div className="mb-8">
+          <h2 className="text-sm font-bold uppercase tracking-widest text-accent mb-4">Our Expertise</h2>
+          <h3 className="text-2xl sm:text-4xl font-bold text-primary mb-6">
+            Comprehensive Digital <br />
+            <span className="text-accent">Solutions.</span>
+          </h3>
+          <p className="text-lg text-muted-foreground max-w-2xl font-medium">
+            We provide a full spectrum of engineering and design services to help your business stay ahead in the rapidly evolving tech landscape.
           </p>
         </div>
 
         {/* Solutions grid */}
-        <div ref={containerRef} className="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
-          {solutions.map((solution) => (
+        <div ref={containerRef} className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {solutions.map((solution, index) => (
             <div
-              key={solution.title}
-              className="group relative p-12 rounded-[3.5rem] bg-muted/20 border border-border/50 hover:border-primary/30 transition-all duration-700 hover:shadow-2xl hover:shadow-primary/10 overflow-hidden"
+              key={index}
+              className="solution-card group p-4 rounded-xl bg-background border border-border hover:border-accent hover:shadow-lg transition-all duration-300"
             >
-              {/* Decorative Number */}
-              <div className="absolute top-10 right-12 text-9xl font-black text-foreground/[0.02] select-none group-hover:text-primary/[0.08] transition-all duration-700">
-                {solution.number}
+              <div className="w-14 h-14 rounded-lg bg-primary/5 flex items-center justify-center mb-8 group-hover:bg-primary/10 transition-colors">
+                <solution.icon size={28} className="text-primary" />
               </div>
-
-              <div className="relative z-10">
-                <div className="w-16 h-16 rounded-2xl bg-background border border-border flex items-center justify-center mb-10 group-hover:bg-primary group-hover:scale-110 transition-all duration-700 shadow-sm">
-                  <solution.icon size={28} className="text-foreground group-hover:text-background transition-colors" />
-                </div>
-                <h3 className="text-3xl font-black text-foreground mb-6 tracking-tight">{solution.title}</h3>
-                <p className="text-xl text-muted-foreground leading-relaxed font-medium">{solution.description}</p>
-              </div>
+              <h4 className="text-2xl font-bold text-primary mb-4 tracking-tight">{solution.title}</h4>
+              <p className="text-base text-muted-foreground leading-relaxed font-medium mb-8">
+                {solution.description}
+              </p>
+              <Link 
+                href={solution.link} 
+                className="inline-flex items-center text-sm font-bold text-primary group-hover:text-accent transition-colors"
+              >
+                Learn More
+                <ArrowRight size={16} className="ml-2 group-hover:translate-x-1 transition-transform" />
+              </Link>
             </div>
           ))}
+          
+          {/* CTA Card */}
+          <div className="solution-card flex flex-col justify-center p-10 rounded-xl bg-primary text-white">
+            <h4 className="text-2xl font-bold mb-4">Need a custom solution?</h4>
+            <p className="text-white/80 font-medium mb-8">
+              We specialize in building bespoke systems tailored to unique business challenges.
+            </p>
+            <Link 
+              href="/contact" 
+              className="inline-flex items-center justify-center px-6 py-3 bg-white text-primary rounded-md font-bold hover:bg-white/90 transition-colors"
+            >
+              Book A Free Consultation
+            </Link>
+          </div>
         </div>
       </div>
     </section>

@@ -67,7 +67,7 @@ export function PortfolioContent({ item, slug }: PortfolioContentProps) {
   const nextItem = currentIndex < portfolioItems.length - 1 ? portfolioItems[currentIndex + 1] : null
 
   return (
-    <main ref={containerRef} className="min-h-screen bg-background text-foreground">
+    <main ref={containerRef} className="min-h-screen bg-background text-foreground text-base">
       <Navbar />
 
       {/* Hero Section */}
@@ -90,7 +90,7 @@ export function PortfolioContent({ item, slug }: PortfolioContentProps) {
               <TextReveal 
                 text={item.title}
                 manual
-                className="text-5xl md:text-8xl font-black tracking-tight mb-8 leading-[1.05]"
+                className="text-2xl md:text-4xl font-black tracking-tight mb-8 leading-[1.05]"
               />
               <p className="reveal-fade text-xl text-muted-foreground leading-relaxed font-medium max-w-xl">
                 {item.fullDescription}
@@ -140,7 +140,7 @@ export function PortfolioContent({ item, slug }: PortfolioContentProps) {
                 {item.features.map((feature, i) => (
                   <li key={feature} className="group flex items-start gap-8">
                     <span className="text-xs font-black text-primary/40 mt-1">0{i + 1}</span>
-                    <span className="text-2xl font-bold text-foreground/80 group-hover:text-foreground transition-colors leading-snug">
+                    <span className="text-xl font-bold text-foreground/80 group-hover:text-foreground transition-colors leading-snug">
                       {feature}
                     </span>
                   </li>
@@ -158,7 +158,7 @@ export function PortfolioContent({ item, slug }: PortfolioContentProps) {
                 {item.technologies.map((tech) => (
                   <div
                     key={tech}
-                    className="p-8 bg-muted/20 border border-border/50 rounded-3xl text-lg font-bold flex items-center justify-between group hover:bg-primary hover:text-background hover:border-primary transition-all duration-500"
+                    className="p-8 bg-muted/20 border border-border/50 rounded-3xl text-[16px] font-bold flex items-center justify-between group hover:bg-primary hover:text-background hover:border-primary transition-all duration-500"
                   >
                     {tech}
                     <div className="w-2 h-2 rounded-full bg-primary group-hover:bg-background transition-colors" />
@@ -183,7 +183,7 @@ export function PortfolioContent({ item, slug }: PortfolioContentProps) {
                 <div className="w-16 h-16 rounded-full border border-border flex items-center justify-center group-hover:bg-foreground group-hover:border-foreground transition-all duration-700">
                   <ArrowLeft size={24} className="text-foreground group-hover:text-background transition-colors" />
                 </div>
-                <span className="text-3xl md:text-5xl font-black tracking-tight">{prevItem.title}</span>
+                <span className="text-xl md:text-2xl font-black tracking-tight">{prevItem.title}</span>
               </div>
             </Link>
           ) : <div />}
@@ -195,7 +195,7 @@ export function PortfolioContent({ item, slug }: PortfolioContentProps) {
             >
               <span className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground group-hover:text-primary transition-colors">Next Masterpiece</span>
               <div className="flex items-center gap-6">
-                <span className="text-3xl md:text-5xl font-black tracking-tight">{nextItem.title}</span>
+                <span className="text-xl md:text-2xl font-black tracking-tight">{nextItem.title}</span>
                 <div className="w-16 h-16 rounded-full border border-border flex items-center justify-center group-hover:bg-foreground group-hover:border-foreground transition-all duration-700">
                   <ArrowRight size={24} className="text-foreground group-hover:text-background transition-colors" />
                 </div>
@@ -209,7 +209,7 @@ export function PortfolioContent({ item, slug }: PortfolioContentProps) {
       <section className="py-40 px-6 lg:px-8 relative overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(circle,var(--primary)_0%,transparent_100%)] opacity-[0.05] -z-10" />
         <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-5xl md:text-8xl font-black mb-12 leading-[1.1] tracking-tight">
+          <h2 className="text-2xl md:text-4xl font-black mb-12 leading-[1.1] tracking-tight">
             Inspired by <span className="text-muted-foreground/30 italic">Innovation</span>?
           </h2>
           <p className="text-xl md:text-2xl text-muted-foreground mb-16 font-medium max-w-2xl mx-auto leading-relaxed">
@@ -217,9 +217,9 @@ export function PortfolioContent({ item, slug }: PortfolioContentProps) {
           </p>
           <Link
             href="/contact"
-            className="group relative inline-flex items-center gap-6 px-16 py-8 text-2xl font-black bg-foreground text-background rounded-2xl hover:bg-foreground/90 transition-all active:scale-[0.98] shadow-2xl shadow-foreground/20 overflow-hidden"
+            className="group relative inline-flex items-center gap-6 px-8 py-3 text-lg font-black bg-foreground text-background rounded-2xl hover:bg-foreground/90 transition-all active:scale-[0.98] shadow-2xl shadow-foreground/20 overflow-hidden"
           >
-            <span className="relative z-10">Start Conversation</span>
+            <span className="relative z-10">Book A Free Consultation</span>
             <ArrowUpRight size={32} className="relative z-10 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
             <div className="absolute inset-0 bg-gradient-to-r from-primary/30 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000" />
           </Link>

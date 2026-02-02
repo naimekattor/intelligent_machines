@@ -1,103 +1,80 @@
 import Link from "next/link"
-import { Github, Twitter, Linkedin, Mail, Command, ArrowUpRight } from "lucide-react"
+import { Linkedin, Mail, Command, ArrowUpRight } from "lucide-react"
+import Image from "next/image"
 
 export function Footer() {
   const currentYear = new Date().getFullYear()
 
   return (
-    <footer className="relative bg-background pt-40 pb-20 px-6 lg:px-8 border-t border-border/10 overflow-hidden">
-      {/* Cinematic Background Elements */}
-      <div className="absolute inset-0 bg-[radial-gradient(var(--border)_1px,transparent_1px)] bg-[size:40px_40px] opacity-[0.05]" />
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[80%] h-[300px] bg-primary/5 blur-[120px] rounded-full pointer-events-none" />
-
-      <div className="relative z-10 max-w-7xl mx-auto">
-        {/* Massive Manifesto Header */}
-        <div className="mb-32">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-muted/30 border border-border/50 text-[10px] font-black uppercase tracking-[0.3em] text-primary mb-10">
-            Digital Legacy
-          </div>
-          <h2 className="text-5xl sm:text-7xl md:text-9xl font-black text-foreground tracking-tighter leading-none mb-12">
-            WE CODE <br />
-            THE <span className="text-muted-foreground/20 italic">FUTURE.</span>
-          </h2>
-          <div className="grid md:grid-cols-2 gap-16 items-end">
-            <p className="text-xl sm:text-3xl text-muted-foreground font-medium leading-tight max-w-2xl">
-              Engineering the next generation of AI-powered digital experiences with mathematical precision and artistic soul.
-            </p>
-            <div className="flex justify-end">
-              <Link href="/contact" className="group flex items-center gap-4 text-sm font-black uppercase tracking-[0.2em] hover:text-primary transition-colors">
-                Contact
-                <div className="w-12 h-12 rounded-full bg-foreground flex items-center justify-center group-hover:bg-primary transition-colors shadow-2xl">
-                   <ArrowUpRight size={20} className="text-background" />
-                </div>
-              </Link>
-            </div>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-16 mb-32">
+    <footer className="bg-primary text-white pt-20 pb-10">
+      <div className="container mx-auto px-6 max-w-7xl">
+        <div className="grid lg:grid-cols-4 gap-12 mb-16">
           {/* Brand Column */}
-          <div className="col-span-2 md:col-span-1">
-            <Link href="/" className="flex items-center gap-3 mb-10 group">
-              <div className="w-14 h-14 rounded-2xl bg-foreground flex items-center justify-center group-hover:scale-110 transition-transform duration-700 shadow-2xl shadow-foreground/20">
-                <Command size={28} className="text-background" />
+          <div className="lg:col-span-1">
+            <Link href="/" className="flex items-center gap-3 mb-6 group">
+              <div className="rounded-lg flex items-center justify-center">
+                <Image src={"/footerlogo.svg"} alt="Intelligent Machines" height={120} width={160}/>
               </div>
-              <span className="text-xl font-black tracking-tight text-foreground">Intelligent Machines.</span>
+              {/* <span className="text-xl font-bold tracking-tight">Intelligent Machines.</span> */}
             </Link>
-            
+            <p className="text-white/70 text-sm leading-relaxed mb-6 font-medium">
+              Engineering the next generation of AI-powered digital experiences with precision and artistic soul.
+            </p>
+            <div className="flex gap-4">
+              <a href="https://www.linkedin.com/company/intelligentmachineslab" className="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center hover:bg-accent hover:text-primary transition-all">
+                <Linkedin size={18} />
+              </a>
+              <a href="mailto:naimekattor@gmail.com" className="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center hover:bg-accent hover:text-primary transition-all">
+                <Mail size={18} />
+              </a>
+            </div>
           </div>
 
           {/* Navigation Columns */}
           <div>
-            <h4 className="text-[10px] font-black uppercase tracking-[0.4em] text-foreground mb-10">Ecosystem</h4>
-            <ul className="space-y-6">
-              <li><Link href="/about" className="text-sm text-muted-foreground hover:text-primary transition-all font-bold group flex items-center gap-2">About <ArrowUpRight size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" /></Link></li>
-              <li><Link href="/solutions" className="text-sm text-muted-foreground hover:text-primary transition-all font-bold group flex items-center gap-2">Solutions <ArrowUpRight size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" /></Link></li>
-              <li><Link href="/portfolio" className="text-sm text-muted-foreground hover:text-primary transition-all font-bold group flex items-center gap-2">Portfolio <ArrowUpRight size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" /></Link></li>
+            <h4 className="text-secondary text-sm font-bold uppercase tracking-widest mb-6">Ecosystem</h4>
+            <ul className="space-y-4">
+              <li><Link href="/about" className="text-white/70 hover:text-accent transition-colors text-sm font-bold">About Us</Link></li>
+              <li><Link href="/solutions" className="text-white/70 hover:text-accent transition-colors text-sm font-bold">Our Solutions</Link></li>
+              <li><Link href="/portfolio" className="text-white/70 hover:text-accent transition-colors text-sm font-bold">Case Studies</Link></li>
+              <li><Link href="/blog" className="text-white/70 hover:text-accent transition-colors text-sm font-bold">Insights</Link></li>
             </ul>
           </div>
 
           <div>
-            <h4 className="text-[10px] font-black uppercase tracking-[0.4em] text-foreground mb-10">Protocols</h4>
-            <ul className="space-y-6">
-              <li><Link href="#" className="text-sm text-muted-foreground hover:text-primary transition-all font-bold group flex items-center gap-2">Intelligence <ArrowUpRight size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" /></Link></li>
-              <li><Link href="#" className="text-sm text-muted-foreground hover:text-primary transition-all font-bold group flex items-center gap-2">Automation <ArrowUpRight size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" /></Link></li>
-              <li><Link href="#" className="text-sm text-muted-foreground hover:text-primary transition-all font-bold group flex items-center gap-2">Analysis <ArrowUpRight size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" /></Link></li>
+            <h4 className="text-secondary text-sm font-bold uppercase tracking-widest mb-6">Capabilities</h4>
+            <ul className="space-y-4">
+              <li><Link href="#" className="text-white/70 hover:text-accent transition-colors text-sm font-bold">AI Engineering</Link></li>
+              <li><Link href="#" className="text-white/70 hover:text-accent transition-colors text-sm font-bold">Product Strategy</Link></li>
+              <li><Link href="#" className="text-white/70 hover:text-accent transition-colors text-sm font-bold">Enterprise Software</Link></li>
+              <li><Link href="#" className="text-white/70 hover:text-accent transition-colors text-sm font-bold">Cloud Infrastructure</Link></li>
             </ul>
           </div>
 
-          {/* Social Column */}
+          {/* Contact Header/Label */}
           <div>
-            <h4 className="text-[10px] font-black uppercase tracking-[0.4em] text-foreground mb-10">Frequency</h4>
-            <div className="flex gap-4 mb-10">
-              {/* <a href="#" className="w-12 h-12 rounded-2xl bg-muted/30 border border-border/50 flex items-center justify-center hover:bg-foreground hover:text-background transition-all duration-500 shadow-sm">
-                <Twitter size={20} />
-              </a> */}
-              <a href="https://www.linkedin.com/company/intelligentmachineslab" className="w-12 h-12 rounded-2xl bg-muted/30 border border-border/50 flex items-center justify-center hover:bg-foreground hover:text-background transition-all duration-500 shadow-sm">
-                <Linkedin size={20} />
-              </a>
-              {/* <a href="#" className="w-12 h-12 rounded-2xl bg-muted/30 border border-border/50 flex items-center justify-center hover:bg-foreground hover:text-background transition-all duration-500 shadow-sm">
-                <Github size={20} />
-              </a> */}
-              <a href="mailto:intelligentmachines@gmail.com" className="w-12 h-12 rounded-2xl bg-muted/30 border border-border/50 flex items-center justify-center hover:bg-foreground hover:text-background transition-all duration-500 shadow-sm">
-                <Mail size={20} />
-              </a>
-            </div>
-            <p className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground leading-loose">
-              intelligentmachines@gmail.com <br />
-        
+            <h4 className="text-secondary text-sm font-bold uppercase tracking-widest mb-6">Digital Legacy</h4>
+            <p className="text-white/70 text-sm font-medium mb-6">
+              Join us in building the digital future. We are always looking for visionary partners and talent.
             </p>
+            <Link 
+              href="/contact" 
+              className="inline-flex items-center text-sm font-bold text-white hover:text-accent transition-colors border-b border-white/20 hover:border-accent pb-1"
+            >
+              Get in Touch
+              <ArrowUpRight size={14} className="ml-1" />
+            </Link>
           </div>
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-12 border-t border-border/10 flex flex-col md:flex-row justify-between items-center gap-8">
-          <p className="text-[10px] font-black uppercase tracking-[0.4em] text-muted-foreground/50">
-            © {currentYear} Intelligent Machines 
+        <div className="pt-10 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-6">
+          <p className="text-white/50 text-xs font-bold uppercase tracking-widest">
+            © {currentYear} Intelligent Machines Group. All Rights Reserved.
           </p>
-          <div className="flex gap-12">
-            <Link href="#" className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground/50 hover:text-primary transition-colors">Privacy</Link>
-            <Link href="#" className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground/50 hover:text-primary transition-colors">Terms</Link>
+          <div className="flex gap-8">
+            <Link href="#" className="text-white/50 hover:text-accent transition-colors text-xs font-bold uppercase tracking-widest">Privacy Policy</Link>
+            <Link href="#" className="text-white/50 hover:text-accent transition-colors text-xs font-bold uppercase tracking-widest">Terms of Service</Link>
           </div>
         </div>
       </div>
